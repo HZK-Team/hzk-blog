@@ -65,6 +65,8 @@
             transition: background var(--transition), color var(--transition);
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
+            /* 固定页脚的高度缓冲：避免滚到最底时最后一项被页脚盖住 */
+            padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
         }
         a {
             color: inherit;
@@ -390,11 +392,17 @@
             opacity: 0.4;
         }
         /* ===== Footer ===== */
+        /* 固定贴底：滚动时始终可见。body 的 padding-bottom 预留了它的高度，避免遮住内容 */
         .footer {
-            padding: 48px 0 40px;
-            margin-top: 20px;
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 900; /* 低于 cookie 横幅 (999)，横幅弹出时盖在页脚之上 */
+            padding: 12px 0 calc(12px + env(safe-area-inset-bottom, 0px));
+            background-color: var(--bg);
             border-top: 1px solid var(--border-light);
-            transition: border-color var(--transition);
+            transition: background-color var(--transition), border-color var(--transition);
         }
         .footer-inner {
             display: flex;
@@ -720,6 +728,10 @@
 
         /* ===== Responsive ===== */
         @media (max-width: 600px) {
+            body {
+                /* 窄屏页脚折成两行（版权 + 链接），预留空间相应加大 */
+                padding-bottom: calc(132px + env(safe-area-inset-bottom, 0px));
+            }
             .header {
                 padding: 28px 0 20px;
             }
@@ -840,7 +852,7 @@
         <div id="pagination" class="pagination"></div>
     </main>
 
-    <footer class="footer reveal">
+    <footer class="footer">
         <div class="container footer-inner">
             <div class="footer-copy">
                 &copy; 2026 HZK
