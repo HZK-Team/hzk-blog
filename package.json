@@ -1,0 +1,14 @@
+{
+  "name": "hzk-blog",
+  "version": "1.0.0",
+  "private": true,
+  "description": "HZK 博客：静态站点，Netlify（Functions + Forms）与 Cloudflare Pages 双平台部署",
+  "scripts": {
+    "build": "node scripts/generate-posts.js",
+    "build:cf": "node scripts/generate-posts.js && node scripts/build-cloudflare.js",
+    "preview": "node scripts/preview-server.js"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.3"
+  }
+}

@@ -29,37 +29,57 @@
 
 # ===== 屏蔽源码目录的公开访问 =====
 # publish = "." 会把仓库根目录整体发布，导致函数源码 / 构建脚本 / Markdown 源被直接下载。
-# 以下规则让这些路径返回 404。不影响 /api/*（函数路由）与 /blog/*（文章正文）。
+# ⚠️ 必须 force = true：Netlify 重定向默认在"路径存在真实文件"时不生效（shadowing），
+#    不加 force 的话这些规则全部无效，源码仍会返回 200。
 [[redirects]]
   from = "/netlify/*"
   to = "/404.html"
   status = 404
+  force = true
 
 [[redirects]]
   from = "/scripts/*"
   to = "/404.html"
   status = 404
+  force = true
 
 [[redirects]]
   from = "/posts/*"
   to = "/404.html"
   status = 404
+  force = true
 
 [[redirects]]
   from = "/.workbuddy/*"
   to = "/404.html"
   status = 404
+  force = true
 
 # Cloudflare Pages 用的目录（函数、配置）也在仓库根，publish="." 会把它当静态资源发布，屏蔽之
 [[redirects]]
   from = "/functions/*"
   to = "/404.html"
   status = 404
+  force = true
 
 [[redirects]]
   from = "/cloudflare/*"
   to = "/404.html"
   status = 404
+  force = true
+
+# 根 package.json 是 Netlify 函数依赖安装用的（@netlify/blobs），不需要公开
+[[redirects]]
+  from = "/package.json"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/package-lock.json"
+  to = "/404.html"
+  status = 404
+  force = true
 
 # RSS 订阅源
 [[headers]]
