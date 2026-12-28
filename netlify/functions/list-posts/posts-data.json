@@ -21,5 +21,46 @@
       "Markdown"
     ],
     "content": "Markdown 是一种轻量级标记语言，用简单的符号就能写出格式丰富的文本。本文将带你从零开始掌握 Markdown 的核心语法。 一、标题 使用 # 号表示标题，数量对应层级： # 一级标题 ## 二级标题 ### 三级标题 #### 四级标题 二、文本格式 语法 效果 说明 **粗体** 粗体 两个星号包裹 *斜体* 斜体 一个星号包裹 ~~删除线~~ 删除线 两个波浪线 `行内代码` 代码 反引号包裹 三、列表 无序列表 - 苹果 - 香蕉 - 橙子 渲染效果： 苹果 香蕉 橙子 有序列表 1. 第一步 2. 第二步 3. 第三步 渲染效果： 第一步 第二步 第三步 四、链接与图片 [链接文字](https://example.com) ![图片描述](image-url.png) 五、代码块 使用三个反引号包裹代码块，可以指定语言（展示语法本身时，外层用四个反引号包裹内层的三个）： ```javascript function hello() { console.log(\"Hello, Markdown!\"); } ``` 渲染效果： function hello() { console.log(\"Hello, Markdown!\"); } 六、引用 > 这是一段引用文字 > 可以有多行 渲染效果： 这是一段引用文字，可以有多行。 七、表格 | 姓名 | 年龄 | 城市 | |------|------|------| | 张三 | 25 | 北京 | | 李四 | 30 | 上海 | 渲染效果： 姓名 年龄 城市 张三 25 北京 李四 30 上海 八、分隔线 --- 渲染效果： 提示： 你可以使用 Typora、VS Code、MarkText 等编辑器编写 Markdown。 在这个博客上写作 现在，本博客已经内置了 Markdown 管线，不再需要手动转换 HTML： 在 posts/ 目录下新建 .md 文件 文件开头的 front-matter 定义元数据 写正文，然后运行构建脚本 --- title: 文章标题 date: 2026-07-05 tags: [教程, Markdown] excerpt: 一句话摘要 --- 正文内容... 构建命令： node scripts/generate-posts.js 部署到 Netlify 时构建会自动执行，只需要把 posts/ 里的源文件提交到仓库即可。 接下来你就可以用 Markdown 进行你的高效创作了"
+  },
+  {
+    "file": "003-minimal-chatroom.html",
+    "url": "/blog/003-minimal-chatroom",
+    "title": "最简聊天室：仅 14 块积木的 TurboWarp 聊天室",
+    "date": "2026-12-12",
+    "excerpt": "用 14 块积木在 TurboWarp 里做出一个完全可用的聊天室。",
+    "tags": [
+      "TurboWarp",
+      "Scratch",
+      "作品"
+    ],
+    "content": "把聊天室压到最简： 只用 14 块积木 ，在 TurboWarp 里做一个完全可用的聊天室。 相关链接 视频： 【TurboWarp/Scratch】最简聊天室，仅14块积木，完全可用！！！ 下载： 最简聊天室项目 （密码 4wd2 ）"
+  },
+  {
+    "file": "004-turbovm.html",
+    "url": "/blog/004-turbovm",
+    "title": "TurboVM：用 TurboWarp 制作的虚拟机软件",
+    "date": "2026-12-20",
+    "excerpt": "TurboVM —— 在 TurboWarp 里做出来的虚拟机软件，1.0 版本已发布。",
+    "tags": [
+      "TurboWarp",
+      "Scratch",
+      "作品",
+      "虚拟机"
+    ],
+    "content": "在 TurboWarp 里做了一套虚拟机软件： TurboVM 。 相关链接 视频： 【TurboWarp/Scratch】TurboWarp制作的虚拟机软件——TurboVM！！！ 下载： TurboVM 1.0 （密码 497j ）"
+  },
+  {
+    "file": "005-hzk-dos.html",
+    "url": "/blog/005-hzk-dos",
+    "title": "HZK-DOS 1.0：用 TurboWarp 制作的伪 DOS 系统",
+    "date": "2026-12-26",
+    "excerpt": "HZK-DOS 1.0 —— 用 TurboWarp 实现的仿 DOS 系统，项目文件已放出。",
+    "tags": [
+      "TurboWarp",
+      "Scratch",
+      "作品",
+      "DOS"
+    ],
+    "content": "在 TurboWarp 里搭了一套仿 DOS 系统： HZK-DOS 1.0 。 相关链接 视频： 【TurboWarp/Scratch】用TurboWarp制作的伪DOS系统——HZK-DOS 1.0 ！！！ 下载： HZK-DOS 1.0 项目文件及其他视频素材 （密码 5585 ） 粉丝群：1139285403"
   }
 ]

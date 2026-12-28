@@ -6,7 +6,39 @@
     <description>HZK 的个人博客：技术学习笔记、编程实践与生活感悟。</description>
     <language>zh-CN</language>
     <atom:link href="https://hzk-blog.netlify.app/rss.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Sat, 03 Oct 2026 06:26:15 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 01:01:35 GMT</lastBuildDate>
+    <item>
+      <title>HZK-DOS 1.0：用 TurboWarp 制作的伪 DOS 系统</title>
+      <link>https://hzk-blog.netlify.app/blog/005-hzk-dos</link>
+      <guid isPermaLink="true">https://hzk-blog.netlify.app/blog/005-hzk-dos</guid>
+      <description>HZK-DOS 1.0 —— 用 TurboWarp 实现的仿 DOS 系统，项目文件已放出。</description>
+      <pubDate>Sat, 26 Dec 2026 00:00:00 GMT</pubDate>
+      <category>TurboWarp</category>
+      <category>Scratch</category>
+      <category>作品</category>
+      <category>DOS</category>
+    </item>
+    <item>
+      <title>TurboVM：用 TurboWarp 制作的虚拟机软件</title>
+      <link>https://hzk-blog.netlify.app/blog/004-turbovm</link>
+      <guid isPermaLink="true">https://hzk-blog.netlify.app/blog/004-turbovm</guid>
+      <description>TurboVM —— 在 TurboWarp 里做出来的虚拟机软件，1.0 版本已发布。</description>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 GMT</pubDate>
+      <category>TurboWarp</category>
+      <category>Scratch</category>
+      <category>作品</category>
+      <category>虚拟机</category>
+    </item>
+    <item>
+      <title>最简聊天室：仅 14 块积木的 TurboWarp 聊天室</title>
+      <link>https://hzk-blog.netlify.app/blog/003-minimal-chatroom</link>
+      <guid isPermaLink="true">https://hzk-blog.netlify.app/blog/003-minimal-chatroom</guid>
+      <description>用 14 块积木在 TurboWarp 里做出一个完全可用的聊天室。</description>
+      <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+      <category>TurboWarp</category>
+      <category>Scratch</category>
+      <category>作品</category>
+    </item>
     <item>
       <title>Markdown 入门指南</title>
       <link>https://hzk-blog.netlify.app/blog/002-markdown-guide</link>

@@ -108,6 +108,21 @@ function renderInline(text) {
     return text;
 }
 
+/* ================= B 站视频嵌入 ================= */
+
+/**
+ * 生成 B 站视频的响应式播放器。
+ * 用法：在 Markdown 正文里单独一行写 `@bilibili BV1xxxxxxxxx`
+ * 只用 bvid 拼 player 地址，不拼任何用户输入，避免注入。
+ */
+function bilibiliEmbed(bvid) {
+    return '<div class="bili-embed">' +
+        '<iframe src="https://player.bilibili.com/player.html?bvid=' + encodeURIComponent(bvid) +
+        '&page=1&high_quality=1&danmaku=0" title="Bilibili 视频 ' + escapeHtml(bvid) + '"' +
+        ' scrolling="no" frameborder="0" allowfullscreen="true" loading="lazy"></iframe>' +
+        '</div>';
+}
+
 function markdownToHtml(md) {
     const lines = md.replace(/\r\n/g, '\n').split('\n');
     const out = [];
@@ -139,6 +154,14 @@ function markdownToHtml(md) {
             i++; // 跳过结束围栏
             out.push('<pre><code data-lang="' + escapeHtml(lang) + '">' +
                 escapeHtml(buf.join('\n')) + '</code></pre>');
+            continue;
+        }
+
+        // B 站视频嵌入：单独一行 `@bilibili BV1xxxxxxxxx`
+        const biliM = line.match(/^@bilibili\s+(BV[0-9A-Za-z]{10})\s*$/);
+        if (biliM) {
+            out.push(bilibiliEmbed(biliM[1]));
+            i++;
             continue;
         }
 
@@ -1209,6 +1232,16 @@ function buildArticleHtml(meta, bodyHtml) {
 '        strong { color: var(--text-primary); font-weight: 600; }\n' +
 '        img { max-width: 100%; border-radius: var(--radius); margin: 8px 0; }\n' +
 '        hr { border: none; border-top: 1px solid var(--border); margin: 32px 0; transition: border-color var(--transition); }\n' +
+'        /* B 站视频嵌入（@bilibili 指令） */\n' +
+'        .bili-embed {\n' +
+'            position: relative; width: 100%; padding-top: 56.25%; margin: 20px 0 24px;\n' +
+'            border-radius: var(--radius); overflow: hidden; background: #000;\n' +
+'            border: 1px solid var(--border); box-shadow: 0 6px 22px rgba(0, 0, 0, 0.08);\n' +
+'            transition: box-shadow var(--transition), transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);\n' +
+'            animation: fadeUp 0.5s ease both;\n' +
+'        }\n' +
+'        .bili-embed:hover { box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16); transform: translateY(-2px); }\n' +
+'        .bili-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }\n' +
 '        /* 阅读量 */\n' +
 '        .meta .views { display: inline-flex; align-items: center; gap: 5px; }\n' +
 '        .meta .views svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }\n' +
