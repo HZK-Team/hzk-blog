@@ -1,0 +1,6 @@
+# Cloudflare Pages 重定向/重写规则
+# 语法：[source] [destination] [code]
+# 注意：Cloudflare 的 _redirects 不支持 404 状态码；不需要的源码目录已由构建产物 dist/ 排除
+
+# 干净 URL：/blog/xxx → /blog/xxx.html（200 = 内部重写，浏览器地址不变）
+/blog/:slug /blog/:slug.html 200

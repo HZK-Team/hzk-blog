@@ -8,6 +8,9 @@ node_modules/
 .tmp-icons/
 *.log
 
+# ===== Cloudflare Pages 构建输出（scripts/build-cloudflare.js 生成，不入库）=====
+dist/
+
 # ===== 编辑器与操作系统文件 =====
 .vscode/
 .idea/

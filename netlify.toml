@@ -50,6 +50,17 @@
   to = "/404.html"
   status = 404
 
+# Cloudflare Pages 用的目录（函数、配置）也在仓库根，publish="." 会把它当静态资源发布，屏蔽之
+[[redirects]]
+  from = "/functions/*"
+  to = "/404.html"
+  status = 404
+
+[[redirects]]
+  from = "/cloudflare/*"
+  to = "/404.html"
+  status = 404
+
 # RSS 订阅源
 [[headers]]
   for = "/rss.xml"

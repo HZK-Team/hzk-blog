@@ -25,7 +25,8 @@ const blogDir = path.join(projectRoot, 'blog');     // 发布的文章 HTML
 const GENERATED_MARK = '<!-- hzk-generated -->';
 
 /* ================= 站点配置（以后绑定自定义域名时只需要改这一行） ================= */
-const SITE_URL = 'https://hzk-blog.netlify.app';
+/* 可用环境变量 SITE_URL 覆盖（Cloudflare Pages 等镜像站构建时用）；不设时默认 Netlify 域名 */
+const SITE_URL = (process.env.SITE_URL || 'https://hzk-blog.netlify.app').replace(/\/+$/, '');
 const SITE_TITLE = 'HZK · 博客';
 const SITE_DESCRIPTION = 'HZK 的个人博客：技术学习笔记、编程实践与生活感悟。';
 
